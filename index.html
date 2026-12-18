@@ -1,15 +1,23 @@
 <!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>tlobne admin</title>
-<style>body{font-family:Arial;background:#f6f7f9;margin:0}header{background:#111;color:#fff;padding:20px}main{padding:20px;max-width:1000px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}.card{background:#fff;padding:18px;border-radius:16px;margin:12px 0;box-shadow:0 2px 10px #0001}h2{margin-top:30px}.paid,.done{color:green;font-weight:bold}.overdue,.late{color:red;font-weight:bold}.pending{color:orange;font-weight:bold}button{background:#16a34a;color:#fff;border:0;padding:9px 14px;border-radius:10px}table{width:100%;background:#fff;border-radius:16px;border-collapse:collapse}td,th{padding:12px;text-align:left;border-bottom:1px solid #eee}</style>
-<header><h1>tlobne admin</h1><p>Dashboard</p></header><main>
-<div class=grid><div class=card><h3>Orders Today</h3><h1>136</h1></div><div class=card><h3>Sales Today</h3><h1>$37,190</h1></div><div class=card><h3>Active Drivers</h3><h1>18</h1></div><div class=card><h3>Overdue Sectors</h3><h1>1</h1></div></div>
-<h2>Sectors</h2><div id=s></div>
-<h2>Orders</h2><table><tr><th>Order<th>Customer<th>Sector<th>Total<th>Status</tr><tbody id=o></tbody></table>
-<h2>Drivers</h2><div id=d></div></main>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f6f8;color:#111;display:flex}aside{width:230px;background:#0f172a;color:#fff;min-height:100vh;padding:24px;position:fixed}aside h1{font-size:28px}aside a{display:block;color:#cbd5e1;text-decoration:none;padding:12px;border-radius:10px;margin:6px 0}aside a.on,aside a:hover{background:#16a34a;color:#fff}main{margin-left:230px;padding:28px;width:100%}header{display:flex;justify-content:space-between;align-items:center}input{padding:12px 16px;border:1px solid #ddd;border-radius:12px;width:280px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}.card{background:#fff;padding:20px;border-radius:18px;box-shadow:0 4px 20px #0001}.big{font-size:34px;font-weight:bold}.green{color:#16a34a}.red{color:#dc2626}.orange{color:#f59e0b}table{width:100%;background:#fff;border-radius:18px;border-collapse:collapse;overflow:hidden}td,th{padding:14px;text-align:left;border-bottom:1px solid #eee}button{background:#16a34a;color:#fff;border:0;padding:10px 16px;border-radius:10px;cursor:pointer}.badge{padding:5px 10px;border-radius:20px;background:#dcfce7;color:#166534;font-weight:bold}.badge.r{background:#fee2e2;color:#991b1b}.badge.o{background:#fef3c7;color:#92400e}.bars{display:flex;align-items:end;gap:12px;height:160px}.bar{flex:1;background:#16a34a;border-radius:10px 10px 0 0}@media(max-width:800px){aside{display:none}main{margin:0}}</style>
+<aside><h1>tlobne</h1><p>Admin Panel</p><a class=on>Dashboard</a><a>Sectors</a><a>Orders</a><a>Drivers</a><a>Customers</a><a>Settings</a></aside>
+<main><header><div><h1>Dashboard</h1><p>Welcome back, Jaber</p></div><input placeholder="Search orders, sectors..."></header>
+<div class=grid>
+<div class=card>Orders Today<div class=big>136</div><p class=green>+18% vs yesterday</p></div>
+<div class=card>Sales Today<div class=big>$37,190</div><p class=green>+12% vs yesterday</p></div>
+<div class=card>Active Drivers<div class=big>18</div><p>3 offline</p></div>
+<div class=card>Overdue Sectors<div class=big red>1</div><p>Needs follow up</p></div>
+</div>
+<div class=card><h2>Sales This Week</h2><div class=bars><div class=bar style="height:40%"></div><div class=bar style="height:60%"></div><div class=bar style="height:50%"></div><div class=bar style="height:80%"></div><div class=bar style="height:70%"></div><div class=bar style="height:95%"></div><div class=bar style="height:85%"></div></div></div>
+<h2>Sectors</h2><div class=grid id=s></div>
+<h2>Latest Orders</h2><table><tr><th>Order<th>Customer<th>Sector<th>Total<th>Status</tr><tbody id=o></tbody></table>
+<h2>Drivers</h2><div class=grid id=d></div>
+</main>
 <script>
-let S=[["Supermarket A","paid","Paid",47,"$12,840"],["Supermarket B","overdue","Overdue",31,"$8,420"],["Supermarket C","paid","Paid",58,"$15,930"]];
-s.innerHTML=S.map(x=>`<div class=card><h3>${x[0]}</h3><p class=${x[1]}>${x[2]}</p><p>Orders: ${x[3]} | Sales: ${x[4]}</p><button>Manage</button></div>`).join("");
-let O=[["#1024","Karim","A","$84","done","Done"],["#1025","Maya","C","$132","pending","Preparing"],["#1026","Rami","B","$56","late","Late"],["#1027","Sara","A","$210","pending","On the way"]];
-o.innerHTML=O.map(x=>`<tr><td>${x[0]}<td>${x[1]}<td>${x[2]}<td>${x[3]}<td class=${x[4]}>${x[5]}</tr>`).join("");
-let D=[["Ali","Online","12 deliveries"],["Hassan","Online","9 deliveries"],["Omar","Offline","0 deliveries"]];
-d.innerHTML=D.map(x=>`<div class=card><h3>${x[0]}</h3><p>${x[1]} | ${x[2]}</p></div>`).join("");
+let S=[["Supermarket A","Paid","",47,"$12,840"],["Supermarket B","Overdue","r",31,"$8,420"],["Supermarket C","Paid","",58,"$15,930"]];
+s.innerHTML=S.map(x=>`<div class=card><h3>${x[0]}</h3><span class="badge ${x[2]}">${x[1]}</span><p>Orders today: <b>${x[3]}</b></p><p>Sales: <b>${x[4]}</b></p><button>Manage Sector</button></div>`).join("");
+let O=[["#1024","Karim Haddad","A","$84","Done",""],["#1025","Maya Saad","C","$132","Preparing","o"],["#1026","Rami Khalil","B","$56","Late","r"],["#1027","Sara Nassar","A","$210","On the way","o"]];
+o.innerHTML=O.map(x=>`<tr><td><b>${x[0]}</b><td>${x[1]}<td>${x[2]}<td>${x[3]}<td><span class="badge ${x[5]}">${x[4]}</span></tr>`).join("");
+let D=[["Ali Mansour","Online","12 deliveries"],["Hassan Daher","Online","9 deliveries"],["Omar Fares","Offline","0 deliveries"]];
+d.innerHTML=D.map(x=>`<div class=card><h3>${x[0]}</h3><p class=green>${x[1]}</p><p>${x[2]}</p><button>View Driver</button></div>`).join("");
 </script>
