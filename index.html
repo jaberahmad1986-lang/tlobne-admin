@@ -1,6 +1,15 @@
-<!doctype html><title>tlobne admin</title>
-<style>body{font-family:Arial;background:#f6f7f9;padding:30px}.card{background:#fff;padding:20px;border-radius:16px;margin:15px 0}.paid{color:green;font-weight:bold}.overdue{color:red;font-weight:bold}button{background:#16a34a;color:#fff;border:0;padding:10px 16px;border-radius:10px}</style>
-<h1>tlobne admin</h1><h2>Sectors</h2>
-<div class="card"><h3>Supermarket A</h3><p class="paid">Paid</p><p>Orders today: 47</p><p>Sales: $12,840</p><button>Manage</button></div>
-<div class="card"><h3>Supermarket B</h3><p class="overdue">Overdue</p><p>Orders today: 31</p><p>Sales: $8,420</p><button>Manage</button></div>
-<div class="card"><h3>Supermarket C</h3><p class="paid">Paid</p><p>Orders today: 58</p><p>Sales: $15,930</p><button>Manage</button></div>
+<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>tlobne admin</title>
+<style>body{font-family:Arial;background:#f6f7f9;margin:0}header{background:#111;color:#fff;padding:20px}main{padding:20px;max-width:1000px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}.card{background:#fff;padding:18px;border-radius:16px;margin:12px 0;box-shadow:0 2px 10px #0001}h2{margin-top:30px}.paid,.done{color:green;font-weight:bold}.overdue,.late{color:red;font-weight:bold}.pending{color:orange;font-weight:bold}button{background:#16a34a;color:#fff;border:0;padding:9px 14px;border-radius:10px}table{width:100%;background:#fff;border-radius:16px;border-collapse:collapse}td,th{padding:12px;text-align:left;border-bottom:1px solid #eee}</style>
+<header><h1>tlobne admin</h1><p>Dashboard</p></header><main>
+<div class=grid><div class=card><h3>Orders Today</h3><h1>136</h1></div><div class=card><h3>Sales Today</h3><h1>$37,190</h1></div><div class=card><h3>Active Drivers</h3><h1>18</h1></div><div class=card><h3>Overdue Sectors</h3><h1>1</h1></div></div>
+<h2>Sectors</h2><div id=s></div>
+<h2>Orders</h2><table><tr><th>Order<th>Customer<th>Sector<th>Total<th>Status</tr><tbody id=o></tbody></table>
+<h2>Drivers</h2><div id=d></div></main>
+<script>
+let S=[["Supermarket A","paid","Paid",47,"$12,840"],["Supermarket B","overdue","Overdue",31,"$8,420"],["Supermarket C","paid","Paid",58,"$15,930"]];
+s.innerHTML=S.map(x=>`<div class=card><h3>${x[0]}</h3><p class=${x[1]}>${x[2]}</p><p>Orders: ${x[3]} | Sales: ${x[4]}</p><button>Manage</button></div>`).join("");
+let O=[["#1024","Karim","A","$84","done","Done"],["#1025","Maya","C","$132","pending","Preparing"],["#1026","Rami","B","$56","late","Late"],["#1027","Sara","A","$210","pending","On the way"]];
+o.innerHTML=O.map(x=>`<tr><td>${x[0]}<td>${x[1]}<td>${x[2]}<td>${x[3]}<td class=${x[4]}>${x[5]}</tr>`).join("");
+let D=[["Ali","Online","12 deliveries"],["Hassan","Online","9 deliveries"],["Omar","Offline","0 deliveries"]];
+d.innerHTML=D.map(x=>`<div class=card><h3>${x[0]}</h3><p>${x[1]} | ${x[2]}</p></div>`).join("");
+</script>
