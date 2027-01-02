@@ -1,5 +1,5 @@
 <!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Etlobne Admin</title>
-<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f6f8f7}aside{width:250px;background:linear-gradient(#062e1b,#0a3d24);color:#fff;min-height:100vh;padding:26px;position:fixed}.logo{font-size:34px;font-weight:900}.logo span{color:#4ade80}aside a{display:block;color:#d1fae5;padding:13px;border-radius:14px;margin:7px 0;cursor:pointer;font-weight:bold}aside a.on{background:#16a34a;color:#fff}main{margin-left:250px;padding:26px}.top{display:flex;justify-content:space-between;background:#fff;padding:16px 20px;border-radius:20px;box-shadow:0 6px 24px #0001}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:20px 0}.card{background:#fff;padding:22px;border-radius:22px;box-shadow:0 6px 24px #0001;margin:14px 0}.big{font-size:30px;font-weight:900}.muted{color:#64748b}button{background:#16a34a;color:#fff;border:0;padding:10px 16px;border-radius:12px;cursor:pointer;margin:3px;font-weight:bold}button.red{background:#dc2626}button.orange{background:#f59e0b}button.gray{background:#e5e7eb;color:#111}button.tab{background:#e5e7eb;color:#111}button.tab.on{background:#062e1b;color:#fff}input,select,textarea{padding:12px;border:1px solid #ddd;border-radius:12px;margin:5px;width:100%}label{font-weight:bold;display:block;margin-top:12px}table{width:100%;background:#fff;border-radius:20px;border-collapse:collapse;overflow:hidden}td,th{padding:14px;border-bottom:1px solid #eee;text-align:left}.badge{padding:6px 11px;border-radius:20px;background:#dcfce7;color:#166534;font-weight:bold;display:inline-block;margin:2px}.r{background:#fee2e2;color:#991b1b}.o{background:#fef3c7;color:#92400e}.page{display:none}.page.on{display:block}.progress{height:12px;background:#e5e7eb;border-radius:20px;overflow:hidden}.progress div{height:100%;background:#16a34a}.chart{display:flex;align-items:end;gap:14px;height:210px}.col{flex:1;text-align:center}.bar{background:linear-gradient(#22c55e,#15803d);border-radius:12px 12px 0 0;margin:6px 0}.chat{height:300px;overflow:auto;background:#f8fafc;border-radius:16px;padding:14px}.msg{max-width:80%;padding:11px 14px;border-radius:16px;margin:8px 0;background:#e5e7eb}.msg.me{margin-left:auto;background:#dcfce7}.rule{display:flex;justify-content:space-between;gap:10px;background:#f8fafc;padding:12px;border-radius:14px;margin:8px 0;align-items:center}.crumb{margin:14px 0;color:#64748b}.crumb b{color:#16a34a;cursor:pointer}.head{display:flex;justify-content:space-between;align-items:center}.icon{font-size:52px}.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;z-index:10}.modal.on{display:flex}.modal .card{width:min(460px,92vw);max-height:92vh;overflow:auto}#login{position:fixed;inset:0;background:#14532d;display:flex;align-items:center;justify-content:center;z-index:9}#login .card{width:350px;text-align:center}#mnav{display:none}.opt{display:block;background:#f8fafc;border:2px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;font-weight:bold}.opt.sel{border-color:#16a34a;background:#f0fdf4}.opt input{width:auto}.ex{display:block;font-size:12px;font-weight:normal;color:#64748b;margin-top:4px;margin-left:24px;font-style:italic}@media(max-width:850px){aside{display:none}main{margin:0;padding:16px}#mnav{display:flex;overflow:auto;gap:6px;margin:12px 0}#mnav button{white-space:nowrap}table{display:block;overflow:auto}}</style>
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f6f8f7}aside{width:250px;background:linear-gradient(#062e1b,#0a3d24);color:#fff;min-height:100vh;padding:26px;position:fixed}.logo{font-size:34px;font-weight:900}.logo span{color:#4ade80}aside a{display:block;color:#d1fae5;padding:13px;border-radius:14px;margin:7px 0;cursor:pointer;font-weight:bold}aside a.on{background:#16a34a;color:#fff}main{margin-left:250px;padding:26px}.top{display:flex;justify-content:space-between;background:#fff;padding:16px 20px;border-radius:20px;box-shadow:0 6px 24px #0001}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:20px 0}.card{background:#fff;padding:22px;border-radius:22px;box-shadow:0 6px 24px #0001;margin:14px 0}.big{font-size:30px;font-weight:900}.muted{color:#64748b}button{background:#16a34a;color:#fff;border:0;padding:10px 16px;border-radius:12px;cursor:pointer;margin:3px;font-weight:bold}button.red{background:#dc2626}button.orange{background:#f59e0b}button.gray{background:#e5e7eb;color:#111}button.tab{background:#e5e7eb;color:#111}button.tab.on{background:#062e1b;color:#fff}input,select,textarea{padding:12px;border:1px solid #ddd;border-radius:12px;margin:5px;width:100%}label{font-weight:bold;display:block;margin-top:12px}table{width:100%;background:#fff;border-radius:20px;border-collapse:collapse;overflow:hidden}td,th{padding:14px;border-bottom:1px solid #eee;text-align:left}.badge{padding:6px 11px;border-radius:20px;background:#dcfce7;color:#166534;font-weight:bold;display:inline-block;margin:2px}.r{background:#fee2e2;color:#991b1b}.o{background:#fef3c7;color:#92400e}.page{display:none}.page.on{display:block}.progress{height:12px;background:#e5e7eb;border-radius:20px;overflow:hidden}.progress div{height:100%;background:#16a34a}.chart{display:flex;align-items:end;gap:14px;height:210px}.col{flex:1;text-align:center}.bar{background:linear-gradient(#22c55e,#15803d);border-radius:12px 12px 0 0;margin:6px 0}.chat{height:300px;overflow:auto;background:#f8fafc;border-radius:16px;padding:14px}.msg{max-width:80%;padding:11px 14px;border-radius:16px;margin:8px 0;background:#e5e7eb}.msg.me{margin-left:auto;background:#dcfce7}.rule{display:flex;justify-content:space-between;gap:10px;background:#f8fafc;padding:12px;border-radius:14px;margin:8px 0;align-items:center}.crumb{margin:14px 0;color:#64748b}.crumb b{color:#16a34a;cursor:pointer}.head{display:flex;justify-content:space-between;align-items:center}.icon{font-size:52px}.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;z-index:10}.modal.on{display:flex}.modal .card{width:min(460px,92vw);max-height:92vh;overflow:auto}#login{position:fixed;inset:0;background:#14532d;display:flex;align-items:center;justify-content:center;z-index:9}#login .card{width:350px;text-align:center}#mnav{display:none}.opt{display:block;background:#eef2f0;border:2px solid transparent;border-radius:16px;padding:14px 16px;margin:10px 0;cursor:pointer;font-size:15px;line-height:1.5;font-weight:bold}.opt.sel{background:#e7f7ec;border-color:#16a34a;box-shadow:0 4px 14px #16a34a22}.opt input{width:auto;accent-color:#16a34a;transform:scale(1.25);margin-right:8px}.ex{display:block;font-size:13px;font-weight:normal;color:#475569;margin-top:8px;margin-left:28px;background:#fff;padding:8px 10px;border-radius:10px;font-style:italic}.brainIntro{background:#062e1b;color:#fff;padding:20px;border-radius:20px;margin:14px 0}.brainIntro p{color:#d1fae5;line-height:1.6}@media(max-width:850px){aside{display:none}main{margin:0;padding:16px}#mnav{display:flex;overflow:auto;gap:6px;margin:12px 0}#mnav button{white-space:nowrap}table{display:block;overflow:auto}}</style>
 <div id=login><div class=card><h1><span style="color:#16a34a">Et</span>lobne</h1><p>Admin Panel</p><input id=u value=admin><input id=p type=password value=admin><button onclick=login()>Login</button></div></div>
 <div id=sectorModal class=modal><div class=card><h2 id=sectorModalTitle>Add Sector</h2><label>Sector Name *</label><input id=secName><label>Icon</label><select id=secIcon><option>🛒</option><option>💄</option><option>💊</option><option>🍔</option><option>👕</option><option>📱</option><option>🏠</option><option>🐾</option><option>🏪</option></select><label>Business Types Included</label><input id=secTypes><label>Description</label><textarea id=secDesc rows=3></textarea><button id=sectorSaveBtn onclick=saveSector()>Add Sector</button><button class=gray onclick="sectorModal.classList.remove('on')">Cancel</button></div></div>
 <div id=pauseModal class=modal><div class=card><h2>Pause Shop (Admin)</h2><label><input type=checkbox id=pauseReply checked style="width:auto"> AI replies to the customer?</label><label>What should the AI reply?</label><textarea id=pauseMsg rows=4></textarea><button class=orange onclick=saveAdminPause()>Pause Shop</button><button class=gray onclick="pauseModal.classList.remove('on')">Cancel</button></div></div>
@@ -10,7 +10,7 @@
 <section id=Businesses class=page><div id=shopView></div></section>
 <section id=Orders class=page><h1>Orders</h1><p class=muted>Monitoring only</p><table><tr><th>Order<th>Customer<th>Shop<th>Total<th>Messages<th>Cost<th>Status<th>Driver</tr><tbody id=ord></tbody></table></section>
 <section id=Payments class=page><h1>Payments</h1><div class=grid id=pay></div></section>
-<section id=Settings class=page><h1>Settings</h1><div class=card><h3>Alerts - Global</h3><div id=alertSettings></div><button onclick=saveSettings()>Save Alerts</button></div><div class=card><h3>Add or Update Alert</h3><select id=alertType></select><input id=alertValue type=number step=0.01><button onclick=addAlert()>Save Alert</button></div><div class=card><p>etlobne.com</p><button class=red onclick="localStorage.removeItem('etlobne13');location.reload()">Reset Data</button></div></section>
+<section id=Settings class=page><h1>Settings</h1><div class=card><h3>Alerts - Global</h3><div id=alertSettings></div><button onclick=saveSettings()>Save Alerts</button></div><div class=card><h3>Add or Update Alert</h3><select id=alertType></select><input id=alertValue type=number step=0.01><button onclick=addAlert()>Save Alert</button></div><div class=card><p>etlobne.com</p><button class=red onclick="localStorage.removeItem('etlobne14');location.reload()">Reset Data</button></div></section>
 </main>
 <script>
 const loginEl=document.getElementById('login'),sectorModal=document.getElementById('sectorModal'),pauseModal=document.getElementById('pauseModal');
@@ -20,41 +20,24 @@ nav.innerHTML=pages.map((x,i)=>`<a data-p="${x}" class="${i?'':'on'}" onclick="g
 mnav.innerHTML=pages.map(x=>`<button class=gray onclick="go('${x}')">${x=='Businesses'?'Shops':x}</button>`).join("");
 function go(x){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.getElementById(x).classList.add('on');document.querySelectorAll('aside a').forEach(e=>e.classList.toggle('on',e.dataset.p==x));if(x=='Sectors')showSectors();if(x=='Businesses')showShops();window.scrollTo(0,0)}
 const labels={costOrder:"Cost per Order Threshold ($)",complaintHours:"Complaint Open Longer Than (hours)",stuckMins:"Order Stuck Longer Than (minutes)",inactiveHours:"Shop Inactive Longer Than (hours)",packageLeft:"Package Orders Remaining"};
-
-/* ===== BRAIN SETUP: l examples la rou7 l jaweb, mish script 7arfe ===== */
 const setupQs=[
-{id:"q18",title:"18. Shop closed",multi:false,free:true,opts:[
-["A","Closed, no order","Lil2asaf l ma7al msakkar halla2, mnefta7 bokra se3a 8"],
-["B","Prepare order, confirm tomorrow","L ma7al msakkar halla2, bas fina n7adder l order ana w yeh, w bokra bas te7kine w t2akked l talabiye mneb3atlak yeh (ma fi wa2t m7addad, w ma byemshi abel ma yerja3 yehki w y2akked)"]]},
-{id:"q19",title:"19. Customer does not reply",multi:true,free:true,opts:[
-["1","No follow-up","Ma yerja3 yehki abadan"],
-["2","Follow-up once ba3d 10 mins","Baddak tzid shi aw nsakker l order?"],
-["3","Order pending ba3d 10 mins","Talabiytak pending, bas terja3 tetwasal ma3na w t2akkeda mneb3atlak yeh"]]},
-{id:"q20",title:"20. Off-topic",multi:false,free:true,opts:[
-["A","Redirect to order","Ana hon la se3dak bel order, baddak totlob shi lyom?"]]},
-{id:"q21",title:"21. Price question only",multi:false,free:true,opts:[
-["A","Price + ask to add","Pepsi $1, baddak tzid wa7de 3al order?"],
-["B","Price only","Pepsi $1"],
-["C","Price + alternatives","Pepsi $1, w fi Fanta $0.90 w Coca-Cola $1. Baddak shi menon?"]]},
-{id:"q22",title:"22. Offer announcement",multi:false,free:true,opts:[
-["A","Announce in greeting","Ahlan fik! Fi offer lyom 3al Pepsi, kif fina nse3dak?"],
-["B","Mention when relevant","Bas yotlob beverage: fi offer 3al Pepsi lyom"],
-["C","Only if asked","Ma y2oul shi ella iza sa2al 3an offer"]]}];
+{id:"q18",title:"18. Shop closed",multi:false,free:true,opts:[["A","Closed, no order","Lil2asaf l ma7al msakkar halla2, mnefta7 bokra se3a 8"],["B","Prepare order, confirm tomorrow","L ma7al msakkar halla2, bas fina n7adder l order ana w yeh, w bokra bas te7kine w t2akked l talabiye mneb3atlak yeh (ma fi wa2t m7addad, w ma byemshi abel ma yerja3 yehki w y2akked)"]]},
+{id:"q19",title:"19. Customer does not reply",multi:true,free:true,opts:[["1","No follow-up","Ma yerja3 yehki abadan"],["2","Follow-up once ba3d 10 mins","Baddak tzid shi aw nsakker l order?"],["3","Order pending ba3d 10 mins","Talabiytak pending, bas terja3 tetwasal ma3na w t2akkeda mneb3atlak yeh"]]},
+{id:"q20",title:"20. Off-topic",multi:false,free:true,opts:[["A","Redirect to order","Ana hon la se3dak bel order, baddak totlob shi lyom?"]]},
+{id:"q21",title:"21. Price question only",multi:false,free:true,opts:[["A","Price + ask to add","Pepsi $1, baddak tzid wa7de 3al order?"],["B","Price only","Pepsi $1"],["C","Price + alternatives","Pepsi $1, w fi Fanta $0.90 w Coca-Cola $1. Baddak shi menon?"]]},
+{id:"q22",title:"22. Offer announcement",multi:false,free:true,opts:[["A","Announce in greeting","Ahlan fik! Fi offer lyom 3al Pepsi, kif fina nse3dak?"],["B","Mention when relevant","Bas yotlob beverage: fi offer 3al Pepsi lyom"],["C","Only if asked","Ma y2oul shi ella iza sa2al 3an offer"]]}];
 const supermarketASetup={q18:"A",q18_free:"",q19:["2","3"],q19_free:"",q20:"A",q20_free:"",q21:"A",q21_free:"",q22:"B",q22_free:"",notes:""};
-
-let db=JSON.parse(localStorage.etlobne13||localStorage.etlobne12||'null')||{sectors:[{name:"Supermarket",icon:"🛒",types:"Supermarket, Mini Market, Grocery",desc:""},{name:"Cosmetics",icon:"💄",types:"Cosmetics, Beauty, Skincare",desc:""},{name:"Pharmacy",icon:"💊",types:"Pharmacy, Parapharmacy",desc:""}],settings:{costOrder:.15,complaintHours:2,stuckMins:30,inactiveHours:24,packageLeft:50},B:[
-{n:"Supermarket A",sector:"Supermarket",s:"Paid",today:48,month:518,pack:750,packPrice:249,sales:12840,msgs:6210,customers:390,cost:74.5,rules:["Reduce the number of messages without removing content."],chat:[["brain","I am the Brain for Supermarket A."]]},
-{n:"Supermarket B",sector:"Supermarket",s:"Overdue",today:21,month:730,pack:750,packPrice:249,sales:8420,msgs:9120,customers:410,cost:118.4,rules:[],chat:[["brain","I am the Brain for Supermarket B."]]},
-{n:"Glow Cosmetics",sector:"Cosmetics",s:"Paid",today:17,month:264,pack:500,packPrice:179,sales:6930,msgs:3410,customers:220,cost:45.2,rules:[],chat:[["brain","I am the Brain for Glow Cosmetics."]]},
-{n:"City Pharmacy",sector:"Pharmacy",s:"Paid",today:29,month:401,pack:500,packPrice:179,sales:9140,msgs:3980,customers:310,cost:51.7,rules:[],chat:[["brain","I am the Brain for City Pharmacy."]]}],
+let db=JSON.parse(localStorage.etlobne14||localStorage.etlobne13||localStorage.etlobne12||'null')||{sectors:[{name:"Supermarket",icon:"🛒",types:"Supermarket, Mini Market, Grocery",desc:""},{name:"Cosmetics",icon:"💄",types:"Cosmetics, Beauty, Skincare",desc:""},{name:"Pharmacy",icon:"💊",types:"Pharmacy, Parapharmacy",desc:""}],settings:{costOrder:.15,complaintHours:2,stuckMins:30,inactiveHours:24,packageLeft:50},B:[
+{n:"Supermarket A",sector:"Supermarket",s:"Paid",today:48,month:518,pack:750,packPrice:249,sales:12840,msgs:6210,customers:390,cost:74.5,rules:["Reduce the number of messages without removing content."]},
+{n:"Supermarket B",sector:"Supermarket",s:"Overdue",today:21,month:730,pack:750,packPrice:249,sales:8420,msgs:9120,customers:410,cost:118.4,rules:[]},
+{n:"Glow Cosmetics",sector:"Cosmetics",s:"Paid",today:17,month:264,pack:500,packPrice:179,sales:6930,msgs:3410,customers:220,cost:45.2,rules:[]},
+{n:"City Pharmacy",sector:"Pharmacy",s:"Paid",today:29,month:401,pack:500,packPrice:179,sales:9140,msgs:3980,customers:310,cost:51.7,rules:[]}],
 O:[["#1024","Karim Haddad","Supermarket A",84,12,.16,"Done","Ali"],["#1025","Maya Saad","Glow Cosmetics",62,18,.24,"Preparing","-"],["#1026","Rami Khalil","Supermarket B",56,26,.35,"Late","Hassan"]]};
-db.B.forEach(x=>{x.owner??="";x.phone??="";x.whatsapp??="";x.address??="";x.freeOrders??=0;x.paymentDetails??="";x.startDate??=new Date().toISOString().slice(0,10);x.nextPayment??="";x.adminPaused??=false;x.adminPauseReply??=true;x.adminPauseMsg??="Shokran la tawasolkon ma3na. La asbeb technical, l ma7al 7a yetwasal ma3kon mobasharatan.";x.shopPaused??=false;x.shopPauseMsg??="";x.suspended??=(x.s=="Suspended");if(x.s=="Suspended")x.s="Paid";x.notes??=[];x.pendingRules??=[];x.testItems??=[];x.rules=(x.rules||[]).map(r=>typeof r=="string"?{text:r,history:[]}:r);
-x.setup??=(x.n=="Supermarket A"?JSON.parse(JSON.stringify(supermarketASetup)):{notes:""});
-x.askChat??=[["brain","Ask me anything about "+x.n+"."]];x.trainChat??=[["brain","Train me: write a rule or a note."]];x.testChat??=[["brain","Ahlan! Ana "+x.n+", kif fina nse3dak lyoum?"]]});
+db.B.forEach(x=>{x.owner??="";x.phone??="";x.whatsapp??="";x.address??="";x.freeOrders??=0;x.paymentDetails??="";x.startDate??=new Date().toISOString().slice(0,10);x.nextPayment??="";x.adminPaused??=false;x.adminPauseReply??=true;x.adminPauseMsg??="Shokran la tawasolkon ma3na. La asbeb technical, l ma7al 7a yetwasal ma3kon mobasharatan.";x.shopPaused??=false;x.shopPauseMsg??="";x.suspended??=(x.s=="Suspended");if(x.s=="Suspended")x.s="Paid";x.notes??=[];x.pendingRules??=[];x.testItems??=[];x.rules=(x.rules||[]).map(r=>typeof r=="string"?{text:r,history:[]}:r);x.setup??=(x.n=="Supermarket A"?JSON.parse(JSON.stringify(supermarketASetup)):{notes:""});x.askChat??=[["brain","Ask me anything about "+x.n+"."]];x.trainChat??=[["brain","Train me: write a rule or a note."]];x.testChat??=[["brain","Ahlan! Ana "+x.n+", kif fina nse3dak lyoum?"]]});
 let currentShop=null,backLabel="Shops",editingSector=null,brainMode="ask",shopStatus="",keepScrollY=null,editItem=null,delItem=null,trainTypeValue="rule",shopTab="view";
 const sum=k=>db.B.reduce((a,x)=>a+x[k],0),money=n=>"$"+Number(n).toLocaleString(undefined,{maximumFractionDigits:2}),total=x=>x.pack+(x.freeOrders||0),pctUsed=x=>total(x)?Math.round(x.month/total(x)*100):0;
 function keep(){keepScrollY=window.scrollY}
-function save(){localStorage.etlobne13=JSON.stringify(db)}
+function save(){localStorage.etlobne14=JSON.stringify(db)}
 function checkOverdue(){let today=new Date().toISOString().slice(0,10);db.B.forEach(x=>{if(x.nextPayment&&x.nextPayment<today)x.s="Overdue"})}
 function badge(s){return `<span class="badge ${s=='Overdue'||s=='Suspended'||s=='Late'?'r':s=='Paid'||s=='Done'||s=='Active'?'':'o'}">${s}</span>`}
 function statusBadges(x){return badge(x.s)+(x.suspended?badge("Suspended"):"")+(x.adminPaused?badge("Paused by Admin"):"")+(x.shopPaused?badge("Paused by Shop"):"")+(!x.suspended&&!x.adminPaused&&!x.shopPaused?badge("Active"):"")}
@@ -92,66 +75,53 @@ function addAlert(){db.settings[alertType.value]=Number(alertValue.value);render
 function itemRow(type,text,j,extra=""){if(editItem&&editItem.type==type&&editItem.j==j)return `<div class=rule><input id=editInput value="${text.replace(/"/g,'&quot;')}"><span><button onclick=saveEdit()>Save</button><button class=gray onclick=cancelEdit()>Cancel</button></span></div>`;
 if(delItem&&delItem.type==type&&delItem.j==j)return `<div class=rule><span>Delete this? <b>${text}</b></span><span><button class=red onclick=confirmDel()>Yes, Delete</button><button class=gray onclick=cancelDel()>Cancel</button></span></div>`;
 return `<div class=rule><span>${extra}${text}</span><span>${type=='pending'?`<button onclick="approveRule(${j})">Approve</button>`:''}<button class=gray onclick="startEdit('${type}',${j})">Edit</button><button class=red onclick="startDel('${type}',${j})">Delete</button></span></div>`}
-
-/* ===== BRAIN SETUP UI ===== */
-function setupHTML(x){return `<div class=card><h2>Brain Setup - ${x.n}</h2>
-<p class=muted>L example ta7et kel option la tefham rou7 l jaweb, mish kalem 7arfe. L AI byefham l azd w byjeweb b nafs l rou7iye hasab l conversation. Kel shi auto-save.</p>
-${setupQs.map(q=>{let cur=x.setup[q.id];return `<h3>${q.title}${q.multi?' <small class=muted>(fina tekhtar aktar men wa7de)</small>':''}</h3>
+function setupHTML(x){return `<div class=brainIntro><h2 style="margin:0">🧠 Brain - ${x.n}</h2><p>Hon mn3allem l AI <b>kif yefakker w kif yehki</b>, mish shu y2oul 7arfan.</p><p>Kel option fi ta7to <b>example</b> la tefham l rou7iye. L AI byefham l azd, w byjeweb b nafs l rou7iye hasab masar l conversation.</p><p><b>Kel shi auto-save.</b> Ghayyar ayya option, w byet7afaz deghre.</p></div>
+<div class=card><h2>Brain Setup - Part 2: Situations</h2><p class=muted>Questions 18 - 23. L Part 1 (personality w l asasiyat) khalas m7addad.</p>
+${setupQs.map(q=>{let cur=x.setup[q.id];return `<h3 style="margin-top:26px">${q.title}${q.multi?' <small class=muted>(fina tekhtar aktar men wa7de)</small>':''}</h3>
 ${q.opts.map(o=>{let sel=q.multi?(cur||[]).includes(o[0]):cur==o[0];return `<label class="opt ${sel?'sel':''}"><input type=${q.multi?'checkbox':'radio'} name="${q.id}" ${sel?'checked':''} onchange="setSetup('${q.id}','${o[0]}',${q.multi},this.checked)"> ${o[0]}. ${o[1]}<span class=ex>Example: "${o[2]}"</span></label>`}).join("")}
 ${q.free?`<textarea rows=2 placeholder="Free text (paragraph, main points, aw sater sater - l AI byefham)" oninput="setSetupFree('${q.id}_free',this.value)">${x.setup[q.id+'_free']||''}</textarea>`:''}`}).join("")}
-<h3>23. Notes</h3>
-<p class=muted>Ekteb ayya shi tene baddak l AI ya3erfo. Paragraph, main points, aw sater sater.</p>
-<textarea rows=5 placeholder="Notes..." oninput="setSetupFree('notes',this.value)">${x.setup.notes||''}</textarea>
-</div>`}
-function setSetup(id,val,multi,checked){keep();let x=db.B[currentShop];
-if(multi){x.setup[id]=x.setup[id]||[];if(checked&&!x.setup[id].includes(val))x.setup[id].push(val);if(!checked)x.setup[id]=x.setup[id].filter(v=>v!=val)}
-else x.setup[id]=val;
-save();openBiz(currentShop,backLabel)}
+<h3 style="margin-top:26px">23. Notes</h3><p class=muted>Ekteb ayya shi tene baddak l AI ya3erfo. Paragraph, main points, aw sater sater.</p>
+<textarea rows=5 placeholder="Notes..." oninput="setSetupFree('notes',this.value)">${x.setup.notes||''}</textarea></div>`}
+function setSetup(id,val,multi,checked){keep();let x=db.B[currentShop];if(multi){x.setup[id]=x.setup[id]||[];if(checked&&!x.setup[id].includes(val))x.setup[id].push(val);if(!checked)x.setup[id]=x.setup[id].filter(v=>v!=val)}else x.setup[id]=val;save();openBiz(currentShop,backLabel)}
 function setSetupFree(id,val){db.B[currentShop].setup[id]=val;save()}
-
 function brainHTML(x){let msgs=brainMode=="ask"?x.askChat:brainMode=="train"?x.trainChat:x.testChat;let ph=brainMode=="ask"?"Ask about this shop...":brainMode=="train"?"Write a rule or note...":"Write like a customer...";
 return setupHTML(x)+`<div class=card id=brainCard><h2>Brain - ${x.n}</h2>
 <button class="tab ${brainMode=='ask'?'on':''}" onclick="setMode('ask')">💬 Ask</button><button class="tab ${brainMode=='train'?'on':''}" onclick="setMode('train')">🎓 Train</button><button class="tab ${brainMode=='test'?'on':''}" onclick="setMode('test')">🧪 Test as Customer</button>
 <p class=muted>${brainMode=='ask'?'Ask about the shop. Nothing is saved as a rule.':brainMode=='train'?'Teach the Brain. Rules go to Pending first, notes are saved as info.':'Simulate a customer. AI talks naturally, rules are the limits. No order is saved.'}</p>
 ${brainMode=='test'&&x.testItems.length?`<div class=rule><span><b>Test order:</b> ${x.testItems.join(' | ')}</span></div>`:''}
 <div class=chat id=chatBox>${msgs.map(m=>`<div class="msg ${m[0]=='me'?'me':''}">${m[1]}</div>`).join("")}</div>
-${brainMode=='train'?`<select id=trainType style="width:200px" onchange="trainTypeValue=this.value;keep();openBiz(currentShop,backLabel)">
-<option value="rule" ${trainTypeValue=='rule'?'selected':''}>Rule (instruction)</option>
-<option value="note" ${trainTypeValue=='note'?'selected':''}>Note (info)</option>
-<option value="discount" ${trainTypeValue=='discount'?'selected':''}>Discount rule</option></select>`:''}
-${brainMode=='train'&&trainTypeValue=='discount'?`<div class=card style="margin:10px 0">
-<label>Max discount %?</label><input id=discPct type=number value=15>
-<label>3a shu?</label><select id=discScope><option>Beverages</option><option>All products</option><option>Food</option><option>Cleaning</option></select>
-<label>Exceptions?</label><input id=discExcept placeholder="e.g. Pepsi">
-<label>Minimum order $?</label><input id=discMin type=number placeholder="Optional">
-<button onclick=saveDiscount()>Save Discount Rule</button></div>`:''}
+${brainMode=='train'?`<select id=trainType style="width:200px" onchange="trainTypeValue=this.value;keep();openBiz(currentShop,backLabel)"><option value="rule" ${trainTypeValue=='rule'?'selected':''}>Rule (instruction)</option><option value="note" ${trainTypeValue=='note'?'selected':''}>Note (info)</option><option value="discount" ${trainTypeValue=='discount'?'selected':''}>Discount rule</option></select>`:''}
+${brainMode=='train'&&trainTypeValue=='discount'?`<div class=card style="margin:10px 0"><label>Max discount %?</label><input id=discPct type=number value=15><label>3a shu?</label><select id=discScope><option>Beverages</option><option>All products</option><option>Food</option><option>Cleaning</option></select><label>Exceptions?</label><input id=discExcept placeholder="e.g. Pepsi"><label>Minimum order $?</label><input id=discMin type=number placeholder="Optional"><button onclick=saveDiscount()>Save Discount Rule</button></div>`:''}
 <input id=brainInput style="width:65%" placeholder="${ph}" onkeydown="if(event.key=='Enter')sendBrain()"><button onclick=sendBrain()>Send</button>
 ${brainMode=='test'?`<button class=gray onclick=clearTest()>Clear Test</button>`:''}
 <h3>Pending Rules</h3>${x.pendingRules.map((r,j)=>itemRow('pending',r,j,badge("Pending"))).join("")||'<p class=muted>No pending rules.</p>'}
 <h3>Active Rules</h3>${x.rules.map((r,j)=>itemRow('rule',r.text,j,badge("Active")+(r.history.length?`<br><small class=muted>Previous: ${r.history[r.history.length-1]}</small><br>`:''))).join("")||'<p class=muted>No active rules yet.</p>'}
-<h3>Notes (Info)</h3>${x.notes.map((r,j)=>itemRow('note',r,j,'📌 ')).join("")||'<p class=muted>No notes yet.</p>'}
-</div>`}
-function saveDiscount(){keep();let x=db.B[currentShop];
-let txt=discPct.value+"% discount on "+discScope.value+(discScope.value!="All products"?" only":"")
-+(discExcept.value.trim()?", except "+discExcept.value.trim():"")
-+(discMin.value?", minimum order $"+discMin.value:"");
-x.pendingRules.push(txt);
-x.trainChat.push(["me",txt],["brain","Discount rule saved as Pending. Jarreba bel Test, ba3den Approve."]);
-save();openBiz(currentShop,backLabel)}
+<h3>Notes (Info)</h3>${x.notes.map((r,j)=>itemRow('note',r,j,'📌 ')).join("")||'<p class=muted>No notes yet.</p>'}</div>`}
+function saveDiscount(){keep();let x=db.B[currentShop];let txt=discPct.value+"% discount on "+discScope.value+(discScope.value!="All products"?" only":"")+(discExcept.value.trim()?", except "+discExcept.value.trim():"")+(discMin.value?", minimum order $"+discMin.value:"");x.pendingRules.push(txt);x.trainChat.push(["me",txt],["brain","Discount rule saved as Pending. Jarreba bel Test, ba3den Approve."]);save();openBiz(currentShop,backLabel)}
 function setMode(m){keep();brainMode=m;editItem=delItem=null;openBiz(currentShop,backLabel)}
 function setShopTab(t){shopTab=t;openBiz(currentShop,backLabel)}
 function viewHTML(x,i){let pct=Math.min(100,pctUsed(x));return `<div class=grid>
 <div class=card style="margin:0"><h3>Activity</h3><p>Orders today: <b>${x.today}</b></p><p>Sales: <b>${money(x.sales)}</b></p><p>Customers: <b>${x.customers}</b></p><p>Messages: <b>${x.msgs.toLocaleString()}</b> | Cost: <b>${money(x.cost)}</b></p></div>
 <div class=card style="margin:0"><h3>Package</h3><p>Used: <b>${x.month}/${total(x)} (${pctUsed(x)}%)</b></p><div class=progress><div style="width:${pct}%"></div></div><p>Payment: <b>${money(x.packPrice)}/month</b> ${badge(x.s)}</p><p>Next payment: <b>${x.nextPayment||'-'}</b></p></div>
 <div class=card style="margin:0"><h3>Contact</h3><p>Owner: <b>${x.owner||'-'}</b></p><p>Phone: <b>${x.phone||'-'}</b></p><p>WhatsApp: <b>${x.whatsapp||'-'}</b></p><p>Address: <b>${x.address||'-'}</b></p></div>
-<div class=card style="margin:0"><h3>Pause by Shop</h3><p>${x.shopPaused?badge("Paused by Shop"):badge("Active")}</p><p>${x.shopPauseMsg||'-'}</p><p class=muted>(Shop controls this from its own dashboard)</p></div>
-</div>
-${x.adminPaused?`<div class=card><h3>Admin Pause</h3><p>AI reply: <b>${x.adminPaused?'Yes':'No'}</b></p><p>${x.adminPauseReply?x.adminPauseMsg:''}</p></div>`:''}`}
-function settingsHTML(x,i){let pct=Math.min(100,pctUsed(x));return `<div class=grid>
-<div class=card style="margin:0"><h3>Contact</h3><p>Owner: <b>${x.owner||'-'}</b></p><p>Phone: <b>${x.phone||'-'}</b></p><p>WhatsApp: <b>${x.whatsapp||'-'}</b></p><p>Address: <b>${x.address||'-'}</b></p></div>
-<div class=card style="margin:0"><h3>Package</h3><p>Orders: <b>${x.pack}</b> + Free: <b>${x.freeOrders||0}</b> = Total: <b>${total(x)}</b></p><p>Used: <b>${x.month}/${total(x)} (${pctUsed(x)}%)</b></p><div class=progress><div style="width:${pct}%"></div></div><p>Payment: <b>${money(x.packPrice)}/month</b> ${badge(x.s)}</p><p>Payment details: ${x.paymentDetails||'-'}</p><p>Started: ${x.startDate||'-'} | Next payment: <b>${x.nextPayment||'-'}</b></p><button onclick="markPaid(${i})">Mark Paid</button></div>
-<div class=card style="margin:0"><h3>Pause (Admin)</h3><p>${x.adminPaused?badge("Paused by Admin"):badge("Active")}</p>${x.adminPaused?`<button class=orange onclick="unpauseAdmin(${i})">Unpause (Admin)</button>`:`<button class=orange onclick="openAdminPause(${i})">Pause (Admin)</button>`}</div>
-</div>
+<div class=card style="margin:0"><h3>Pause by Shop</h3><p>${x.shopPaused?badge("Paused by Shop"):badge("Active")}</p><p>${x.shopPauseMsg||'-'}</p><p class=muted>(Shop controls this from its own dashboard)</p></div></div>
+${x.adminPaused?`<div class=card><h3>Admin Pause</h3><p>AI reply: <b>${x.adminPauseReply?'Yes':'No'}</b></p><p>${x.adminPauseReply?x.adminPauseMsg:''}</p></div>`:''}`}
+function updateField(key,val){let x=db.B[currentShop];if(["pack","freeOrders","packPrice"].includes(key))x[key]=Number(val)||0;else x[key]=val;save()}
+function settingsHTML(x,i){return `<div class=card><h2>Settings - ${x.n}</h2><p class=muted>Kel taghyir byet7afaz deghre (auto-save).</p>
+<h3>Shop</h3><label>Shop name</label><input value="${x.n}" oninput="updateField('n',this.value)">
+<label>Sector</label><select onchange="updateField('sector',this.value)">${db.sectors.map(s=>`<option ${s.name==x.sector?'selected':''}>${s.name}</option>`).join("")}</select>
+<h3>Contact</h3><label>Owner</label><input value="${x.owner||''}" oninput="updateField('owner',this.value)">
+<label>Phone</label><input value="${x.phone||''}" oninput="updateField('phone',this.value)">
+<label>WhatsApp</label><input value="${x.whatsapp||''}" oninput="updateField('whatsapp',this.value)">
+<label>Address</label><input value="${x.address||''}" oninput="updateField('address',this.value)">
+<h3>Package</h3><label>Orders per month</label><input type=number value="${x.pack}" oninput="updateField('pack',this.value)">
+<label>Free orders</label><input type=number value="${x.freeOrders||0}" oninput="updateField('freeOrders',this.value)">
+<label>Payment amount ($)</label><input type=number value="${x.packPrice}" oninput="updateField('packPrice',this.value)">
+<label>Payment details</label><textarea rows=2 oninput="updateField('paymentDetails',this.value)">${x.paymentDetails||''}</textarea>
+<label>Start date</label><input type=date value="${x.startDate||''}" onchange="updateField('startDate',this.value)">
+<label>Next payment date</label><input type=date value="${x.nextPayment||''}" onchange="updateField('nextPayment',this.value)">
+<button onclick="markPaid(${i})">Mark Paid</button></div>
+<div class=card><h3>Pause (Admin)</h3><p>${x.adminPaused?badge("Paused by Admin"):badge("Active")}</p>${x.adminPaused?`<button class=orange onclick="unpauseAdmin(${i})">Unpause (Admin)</button>`:`<button class=orange onclick="openAdminPause(${i})">Pause (Admin)</button>`}</div>
 <div class=card><h3>Danger Zone</h3>${x.suspended?`<button onclick="toggleSuspend(${i})">Unsuspend Shop</button>`:`<button class=orange onclick="toggleSuspend(${i})">Suspend Shop</button>`}<button class=red onclick="deleteShop(${i})">Delete Shop</button></div>`}
 function openBiz(i,from){currentShop=i;backLabel=from||'Shops';checkOverdue();let x=db.B[i];
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.getElementById('Businesses').classList.add('on');
@@ -177,27 +147,9 @@ if(t.includes('pay')||t.includes('dafa3')||t.includes('package'))return "Package
 if(t.includes('rule'))return x.rules.length?"Active rules: "+x.rules.map(r=>r.text).join(" | "):"No active rules yet."+(x.pendingRules.length?" Pending: "+x.pendingRules.join(" | "):"");
 if(t.includes('note'))return x.notes.length?"Notes: "+x.notes.join(" | "):"No notes saved yet.";
 return x.n+" ("+x.sector+"): "+x.today+" orders today, "+x.month+"/"+total(x)+" this month, sales "+money(x.sales)+", "+x.customers+" customers, status "+x.s+". Ask me about sales, orders, customers, cost, package, rules or notes."}
-function testReply(x,t){let low=t.toLowerCase();
-let allRules=[...x.rules.map(r=>r.text),...x.pendingRules];
-let discRule=allRules.find(r=>/discount|khasm/i.test(r));
-let maxDisc=discRule?Number((discRule.match(/(\d+)\s*%/)||[])[1]):null;
-let scope=discRule&&/beverage/i.test(discRule)?"beverages":null;
-let asked=Number((low.match(/(\d+)\s*%/)||[])[1]);
-let bevWords=["pepsi","cola","juice","3asir","soda","may","water","fanta","sprite","7up","mirinda"];
-let isBev=bevWords.some(w=>low.includes(w));
-if(/bade|badde|order|otlob|zid/.test(low)&&!/discount|khasm/.test(low)){
- let clean=t.replace(/bade|badde|zid|order/gi,"").trim();
- clean.split(/\s+w\s+|,/).map(s=>s.trim()).filter(Boolean).forEach(item=>x.testItems.push(item));
- let list=x.testItems.join(" | ");
- if(scope&&!isBev)return "Tamem, sajjalt: "+list+". Bas la waddihlak, l "+maxDisc+"% discount bass 3al beverages, haydol ma 3layhon khasem. Baddak tzid shi beverage la testafid?";
- if(scope&&isBev)return "Tamem, sajjalt: "+list+". Hayda beverage, fa 3le l "+maxDisc+"% discount. Baddak tzid shi tene?";
- return "Tamem, sajjalt: "+list+". Mazbout hek, aw baddak tzid shi?"}
-if(/discount|khasm/.test(low)){
- if(/kel shi|all|m7addad|limited|3a shu/.test(low))return scope?"La2, mish 3a kel shi. L "+maxDisc+"% bass 3al beverages.":"Eh, l "+maxDisc+"% 3a kel shi.";
- if(maxDisc!==null&&asked&&asked>maxDisc)return "Befham 3lek, bas "+asked+"% ktir. A2sa shi "+maxDisc+"%"+(scope?", w bass 3al beverages":"")+". Btemshe ma3ak w nkamell l order?";
- if(maxDisc!==null&&asked)return "Eh akid, "+asked+"% fina na3mela"+(scope?" 3al beverages":"")+". Shu baddak totlob?";
- if(maxDisc!==null)return "Fi "+maxDisc+"% discount"+(scope?" bass 3al beverages":"")+". Shu baddak totlob?";
- return "Ma 3anna discount thabet, bas 2elle shu baddak w men shouf."}
+function testReply(x,t){let low=t.toLowerCase();let allRules=[...x.rules.map(r=>r.text),...x.pendingRules];let discRule=allRules.find(r=>/discount|khasm/i.test(r));let maxDisc=discRule?Number((discRule.match(/(\d+)\s*%/)||[])[1]):null;let scope=discRule&&/beverage/i.test(discRule)?"beverages":null;let asked=Number((low.match(/(\d+)\s*%/)||[])[1]);let bevWords=["pepsi","cola","juice","3asir","soda","may","water","fanta","sprite","7up","mirinda"];let isBev=bevWords.some(w=>low.includes(w));
+if(/bade|badde|order|otlob|zid/.test(low)&&!/discount|khasm/.test(low)){let clean=t.replace(/bade|badde|zid|order/gi,"").trim();clean.split(/\s+w\s+|,/).map(s=>s.trim()).filter(Boolean).forEach(item=>x.testItems.push(item));let list=x.testItems.join(" | ");if(scope&&!isBev)return "Tamem, sajjalt: "+list+". Bas la waddihlak, l "+maxDisc+"% discount bass 3al beverages, haydol ma 3layhon khasem. Baddak tzid shi beverage la testafid?";if(scope&&isBev)return "Tamem, sajjalt: "+list+". Hayda beverage, fa 3le l "+maxDisc+"% discount. Baddak tzid shi tene?";return "Tamem, sajjalt: "+list+". Mazbout hek, aw baddak tzid shi?"}
+if(/discount|khasm/.test(low)){if(/kel shi|all|m7addad|limited|3a shu/.test(low))return scope?"La2, mish 3a kel shi. L "+maxDisc+"% bass 3al beverages.":"Eh, l "+maxDisc+"% 3a kel shi.";if(maxDisc!==null&&asked&&asked>maxDisc)return "Befham 3lek, bas "+asked+"% ktir. A2sa shi "+maxDisc+"%"+(scope?", w bass 3al beverages":"")+". Btemshe ma3ak w nkamell l order?";if(maxDisc!==null&&asked)return "Eh akid, "+asked+"% fina na3mela"+(scope?" 3al beverages":"")+". Shu baddak totlob?";if(maxDisc!==null)return "Fi "+maxDisc+"% discount"+(scope?" bass 3al beverages":"")+". Shu baddak totlob?";return "Ma 3anna discount thabet, bas 2elle shu baddak w men shouf."}
 if(/^(hi|hello|ahlan|marhaba|salam)/.test(low))return "Ahlan w sahlan! Ana "+x.n+", kif fina nse3dak lyoum?";
 if(/delivery|tawsil|yousal/.test(low))return "Eh fi delivery. Eb3atle l address w shu baddak totlob.";
 if(/price|se3er|addesh/.test(low))return "2elle shu l product bel zabt, w b2ellak se3ro deghre.";
@@ -205,27 +157,15 @@ if(x.testItems.length)return "Orderak la halla2: "+x.testItems.join(" | ")+". Ba
 return "Fhemtek. 2elle shu baddak totlob bel zabt, w ana hon la se3dak."}
 function sendBrain(){keep();let t=brainInput.value.trim();if(!t)return;let x=db.B[currentShop];
 if(brainMode=="ask")x.askChat.push(["me",t],["brain",askReply(x,t)]);
-else if(brainMode=="train"){
- if(trainTypeValue=="discount"){alert("Use Save Discount Rule button.");return}
- if(trainTypeValue=="note"){x.notes.push(t);x.trainChat.push(["me",t],["brain","Note saved as info."])}
- else{x.pendingRules.push(t);x.trainChat.push(["me",t],["brain","Rule saved as Pending. Jarreba bel Test, ba3den Approve la tsir Active."])}}
-else x.testChat.push(["me",t],["brain",testReply(x,t)]);
-save();openBiz(currentShop,backLabel)}
+else if(brainMode=="train"){if(trainTypeValue=="discount"){alert("Use Save Discount Rule button.");return}if(trainTypeValue=="note"){x.notes.push(t);x.trainChat.push(["me",t],["brain","Note saved as info."])}else{x.pendingRules.push(t);x.trainChat.push(["me",t],["brain","Rule saved as Pending. Jarreba bel Test, ba3den Approve la tsir Active."])}}
+else x.testChat.push(["me",t],["brain",testReply(x,t)]);save();openBiz(currentShop,backLabel)}
 function clearTest(){keep();let x=db.B[currentShop];x.testChat=[["brain","Ahlan! Ana "+x.n+", kif fina nse3dak lyoum?"]];x.testItems=[];save();openBiz(currentShop,backLabel)}
 function approveRule(j){keep();let x=db.B[currentShop];x.rules.push({text:x.pendingRules[j],history:[]});x.pendingRules.splice(j,1);save();openBiz(currentShop,backLabel)}
 function startEdit(type,j){keep();editItem={type,j};delItem=null;openBiz(currentShop,backLabel);document.getElementById('editInput')?.focus()}
 function cancelEdit(){keep();editItem=null;openBiz(currentShop,backLabel)}
-function saveEdit(){keep();let v=editInput.value.trim();if(!v)return;let x=db.B[currentShop];
-if(editItem.type=='pending')x.pendingRules[editItem.j]=v;
-else if(editItem.type=='note')x.notes[editItem.j]=v;
-else{let r=x.rules[editItem.j];if(v!=r.text){r.history.push(r.text);r.text=v}}
-editItem=null;save();openBiz(currentShop,backLabel)}
+function saveEdit(){keep();let v=editInput.value.trim();if(!v)return;let x=db.B[currentShop];if(editItem.type=='pending')x.pendingRules[editItem.j]=v;else if(editItem.type=='note')x.notes[editItem.j]=v;else{let r=x.rules[editItem.j];if(v!=r.text){r.history.push(r.text);r.text=v}}editItem=null;save();openBiz(currentShop,backLabel)}
 function startDel(type,j){keep();delItem={type,j};editItem=null;openBiz(currentShop,backLabel)}
 function cancelDel(){keep();delItem=null;openBiz(currentShop,backLabel)}
-function confirmDel(){keep();let x=db.B[currentShop];
-if(delItem.type=='pending')x.pendingRules.splice(delItem.j,1);
-else if(delItem.type=='note')x.notes.splice(delItem.j,1);
-else x.rules.splice(delItem.j,1);
-delItem=null;save();openBiz(currentShop,backLabel)}
+function confirmDel(){keep();let x=db.B[currentShop];if(delItem.type=='pending')x.pendingRules.splice(delItem.j,1);else if(delItem.type=='note')x.notes.splice(delItem.j,1);else x.rules.splice(delItem.j,1);delItem=null;save();openBiz(currentShop,backLabel)}
 render();
 </script>
