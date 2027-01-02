@@ -10,7 +10,7 @@
 <section id=Businesses class=page><div id=shopView></div></section>
 <section id=Orders class=page><h1>Orders</h1><p class=muted>Monitoring only</p><table><tr><th>Order<th>Customer<th>Shop<th>Total<th>Messages<th>Cost<th>Status<th>Driver</tr><tbody id=ord></tbody></table></section>
 <section id=Payments class=page><h1>Payments</h1><div class=grid id=pay></div></section>
-<section id=Settings class=page><h1>Settings</h1><div class=card><h3>Alerts - Global</h3><div id=alertSettings></div><button onclick=saveSettings()>Save Alerts</button></div><div class=card><h3>Add or Update Alert</h3><select id=alertType></select><input id=alertValue type=number step=0.01><button onclick=addAlert()>Save Alert</button></div><div class=card><p>etlobne.com</p><button class=red onclick="localStorage.removeItem('etlobne11');location.reload()">Reset Data</button></div></section>
+<section id=Settings class=page><h1>Settings</h1><div class=card><h3>Alerts - Global</h3><div id=alertSettings></div><button onclick=saveSettings()>Save Alerts</button></div><div class=card><h3>Add or Update Alert</h3><select id=alertType></select><input id=alertValue type=number step=0.01><button onclick=addAlert()>Save Alert</button></div><div class=card><p>etlobne.com</p><button class=red onclick="localStorage.removeItem('etlobne12');location.reload()">Reset Data</button></div></section>
 </main>
 <script>
 const loginEl=document.getElementById('login'),sectorModal=document.getElementById('sectorModal'),pauseModal=document.getElementById('pauseModal');
@@ -20,18 +20,18 @@ nav.innerHTML=pages.map((x,i)=>`<a data-p="${x}" class="${i?'':'on'}" onclick="g
 mnav.innerHTML=pages.map(x=>`<button class=gray onclick="go('${x}')">${x=='Businesses'?'Shops':x}</button>`).join("");
 function go(x){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.getElementById(x).classList.add('on');document.querySelectorAll('aside a').forEach(e=>e.classList.toggle('on',e.dataset.p==x));if(x=='Sectors')showSectors();if(x=='Businesses')showShops();window.scrollTo(0,0)}
 const labels={costOrder:"Cost per Order Threshold ($)",complaintHours:"Complaint Open Longer Than (hours)",stuckMins:"Order Stuck Longer Than (minutes)",inactiveHours:"Shop Inactive Longer Than (hours)",packageLeft:"Package Orders Remaining"};
-let db=JSON.parse(localStorage.etlobne11||localStorage.etlobne10||localStorage.etlobne9||'null')||{sectors:[{name:"Supermarket",icon:"🛒",types:"Supermarket, Mini Market, Grocery",desc:""},{name:"Cosmetics",icon:"💄",types:"Cosmetics, Beauty, Skincare",desc:""},{name:"Pharmacy",icon:"💊",types:"Pharmacy, Parapharmacy",desc:""}],settings:{costOrder:.15,complaintHours:2,stuckMins:30,inactiveHours:24,packageLeft:50},B:[
+let db=JSON.parse(localStorage.etlobne12||localStorage.etlobne11||localStorage.etlobne10||'null')||{sectors:[{name:"Supermarket",icon:"🛒",types:"Supermarket, Mini Market, Grocery",desc:""},{name:"Cosmetics",icon:"💄",types:"Cosmetics, Beauty, Skincare",desc:""},{name:"Pharmacy",icon:"💊",types:"Pharmacy, Parapharmacy",desc:""}],settings:{costOrder:.15,complaintHours:2,stuckMins:30,inactiveHours:24,packageLeft:50},B:[
 {n:"Supermarket A",sector:"Supermarket",s:"Paid",today:48,month:518,pack:750,packPrice:249,sales:12840,msgs:6210,customers:390,cost:74.5,rules:["Reduce the number of messages without removing content."],chat:[["brain","I am the Brain for Supermarket A."]]},
 {n:"Supermarket B",sector:"Supermarket",s:"Overdue",today:21,month:730,pack:750,packPrice:249,sales:8420,msgs:9120,customers:410,cost:118.4,rules:[],chat:[["brain","I am the Brain for Supermarket B."]]},
 {n:"Glow Cosmetics",sector:"Cosmetics",s:"Paid",today:17,month:264,pack:500,packPrice:179,sales:6930,msgs:3410,customers:220,cost:45.2,rules:[],chat:[["brain","I am the Brain for Glow Cosmetics."]]},
 {n:"City Pharmacy",sector:"Pharmacy",s:"Paid",today:29,month:401,pack:500,packPrice:179,sales:9140,msgs:3980,customers:310,cost:51.7,rules:[],chat:[["brain","I am the Brain for City Pharmacy."]]}],
 O:[["#1024","Karim Haddad","Supermarket A",84,12,.16,"Done","Ali"],["#1025","Maya Saad","Glow Cosmetics",62,18,.24,"Preparing","-"],["#1026","Rami Khalil","Supermarket B",56,26,.35,"Late","Hassan"]]};
-db.B.forEach(x=>{x.owner??="";x.phone??="";x.whatsapp??="";x.address??="";x.freeOrders??=0;x.paymentDetails??="";x.startDate??=new Date().toISOString().slice(0,10);x.nextPayment??="";x.adminPaused??=false;x.adminPauseReply??=true;x.adminPauseMsg??="Shokran la tawasolkon ma3na. La asbeb technical, l ma7al 7a yetwasal ma3kon mobasharatan.";x.shopPaused??=false;x.shopPauseMsg??="";x.suspended??=(x.s=="Suspended");if(x.s=="Suspended")x.s="Paid";x.notes??=[];x.pendingRules??=[];x.rules=(x.rules||[]).map(r=>typeof r=="string"?{text:r,history:[]}:r);
+db.B.forEach(x=>{x.owner??="";x.phone??="";x.whatsapp??="";x.address??="";x.freeOrders??=0;x.paymentDetails??="";x.startDate??=new Date().toISOString().slice(0,10);x.nextPayment??="";x.adminPaused??=false;x.adminPauseReply??=true;x.adminPauseMsg??="Shokran la tawasolkon ma3na. La asbeb technical, l ma7al 7a yetwasal ma3kon mobasharatan.";x.shopPaused??=false;x.shopPauseMsg??="";x.suspended??=(x.s=="Suspended");if(x.s=="Suspended")x.s="Paid";x.notes??=[];x.pendingRules??=[];x.testItems??=[];x.rules=(x.rules||[]).map(r=>typeof r=="string"?{text:r,history:[]}:r);
 x.askChat??=[["brain","Ask me anything about "+x.n+"."]];x.trainChat??=[["brain","Train me: write a rule or a note."]];x.testChat??=[["brain","Ahlan! Ana "+x.n+", kif fina nse3dak lyoum?"]]});
-let currentShop=null,backLabel="Shops",editingSector=null,brainMode="ask",shopStatus="",keepScrollY=null,editItem=null,delItem=null;
+let currentShop=null,backLabel="Shops",editingSector=null,brainMode="ask",shopStatus="",keepScrollY=null,editItem=null,delItem=null,trainTypeValue="rule";
 const sum=k=>db.B.reduce((a,x)=>a+x[k],0),money=n=>"$"+Number(n).toLocaleString(undefined,{maximumFractionDigits:2}),total=x=>x.pack+(x.freeOrders||0),pctUsed=x=>total(x)?Math.round(x.month/total(x)*100):0;
 function keep(){keepScrollY=window.scrollY}
-function save(){localStorage.etlobne11=JSON.stringify(db)}
+function save(){localStorage.etlobne12=JSON.stringify(db)}
 function checkOverdue(){let today=new Date().toISOString().slice(0,10);db.B.forEach(x=>{if(x.nextPayment&&x.nextPayment<today)x.s="Overdue"})}
 function badge(s){return `<span class="badge ${s=='Overdue'||s=='Suspended'||s=='Late'?'r':s=='Paid'||s=='Done'||s=='Active'?'':'o'}">${s}</span>`}
 function statusBadges(x){return badge(x.s)+(x.suspended?badge("Suspended"):"")+(x.adminPaused?badge("Paused by Admin"):"")+(x.shopPaused?badge("Paused by Shop"):"")+(!x.suspended&&!x.adminPaused&&!x.shopPaused?badge("Active"):"")}
@@ -63,7 +63,7 @@ function setShopStatus(v){shopStatus=v;showShops()}
 function filterShops(){let q=(document.getElementById('shopSearch')?.value||"").trim().toLowerCase(),f=shopStatus;let list=db.B.map((x,i)=>[x,i]).filter(([x])=>{let hay=(x.n+" "+x.owner+" "+x.phone+" "+x.whatsapp+" "+x.sector).toLowerCase();return(!q||hay.includes(q))&&(!f||(f=="Active"&&!x.suspended&&!x.adminPaused&&!x.shopPaused)||(f=="Overdue"&&x.s=="Overdue")||(f=="Paused"&&(x.adminPaused||x.shopPaused))||(f=="Suspended"&&x.suspended))});shopGrid.innerHTML=list.length?list.map(([x,i])=>bizCard(x,i)).join(""):"<p>No shops found.</p>"}
 function showAddShop(){shopView.innerHTML=`<div class=crumb><b onclick="go('Dashboard')">Dashboard</b> &gt; <b onclick="go('Businesses')">Shops</b> &gt; Add Shop</div><button class=gray onclick="go('Businesses')">← Back to Shops</button><h1>Add Shop</h1><div class=card><h3>Shop</h3><label>Shop name?</label><input id=newShop><label>Sector?</label><select id=shopSector>${db.sectors.map(s=>`<option>${s.name}</option>`).join("")}</select></div><div class=card><h3>Contact</h3><label>Owner name?</label><input id=newOwner><label>Phone number?</label><input id=newPhone><label>WhatsApp number?</label><input id=newWhatsapp><label>Address?</label><input id=newAddress></div><div class=card><h3>Package</h3><label>Number of orders per month?</label><input id=newPack type=number value=500 oninput=calcTotal()><label>Number of free orders per month?</label><input id=newFree type=number value=0 oninput=calcTotal()><p><b>Total: <span id=packTotal>500</span></b></p><label>Payment amount ($)?</label><input id=newPrice type=number value=179><label>Payment details?</label><textarea id=newPayDetails rows=2></textarea><label>Start date?</label><input id=newStart type=date value="${new Date().toISOString().slice(0,10)}"><label>Next payment date?</label><input id=newNext type=date></div><button onclick=addShop()>Add Shop</button><button class=gray onclick="go('Businesses')">Cancel</button>`}
 function calcTotal(){packTotal.textContent=(Number(newPack.value)||0)+(Number(newFree.value)||0)}
-function addShop(){let n=newShop.value.trim();if(!n)return alert("Shop name is required.");db.B.push({n,sector:shopSector.value,s:"Paid",today:0,month:0,pack:Number(newPack.value)||0,freeOrders:Number(newFree.value)||0,packPrice:Number(newPrice.value)||0,paymentDetails:newPayDetails.value.trim(),owner:newOwner.value.trim(),phone:newPhone.value.trim(),whatsapp:newWhatsapp.value.trim(),address:newAddress.value.trim(),startDate:newStart.value,nextPayment:newNext.value,adminPaused:false,adminPauseReply:true,adminPauseMsg:"Shokran la tawasolkon ma3na. La asbeb technical, l ma7al 7a yetwasal ma3kon mobasharatan.",shopPaused:false,shopPauseMsg:"",suspended:false,sales:0,msgs:0,customers:0,cost:0,rules:[],notes:[],pendingRules:[],askChat:[["brain","Ask me anything about "+n+"."]],trainChat:[["brain","Train me: write a rule or a note."]],testChat:[["brain","Ahlan! Ana "+n+", kif fina nse3dak lyoum?"]]});render();openBiz(db.B.length-1,'Shops')}
+function addShop(){let n=newShop.value.trim();if(!n)return alert("Shop name is required.");db.B.push({n,sector:shopSector.value,s:"Paid",today:0,month:0,pack:Number(newPack.value)||0,freeOrders:Number(newFree.value)||0,packPrice:Number(newPrice.value)||0,paymentDetails:newPayDetails.value.trim(),owner:newOwner.value.trim(),phone:newPhone.value.trim(),whatsapp:newWhatsapp.value.trim(),address:newAddress.value.trim(),startDate:newStart.value,nextPayment:newNext.value,adminPaused:false,adminPauseReply:true,adminPauseMsg:"Shokran la tawasolkon ma3na. La asbeb technical, l ma7al 7a yetwasal ma3kon mobasharatan.",shopPaused:false,shopPauseMsg:"",suspended:false,sales:0,msgs:0,customers:0,cost:0,rules:[],notes:[],pendingRules:[],testItems:[],askChat:[["brain","Ask me anything about "+n+"."]],trainChat:[["brain","Train me: write a rule or a note."]],testChat:[["brain","Ahlan! Ana "+n+", kif fina nse3dak lyoum?"]]});render();openBiz(db.B.length-1,'Shops')}
 function saveSettings(){Object.keys(db.settings).forEach(k=>db.settings[k]=Number(document.getElementById('set_'+k).value));render();alert('Alerts saved.')}
 function addAlert(){db.settings[alertType.value]=Number(alertValue.value);render();alert('Alert saved.')}
 function itemRow(type,text,j,extra=""){if(editItem&&editItem.type==type&&editItem.j==j)return `<div class=rule><input id=editInput value="${text.replace(/"/g,'&quot;')}"><span><button onclick=saveEdit()>Save</button><button class=gray onclick=cancelEdit()>Cancel</button></span></div>`;
@@ -73,14 +73,31 @@ function brainHTML(x){let msgs=brainMode=="ask"?x.askChat:brainMode=="train"?x.t
 return `<div class=card id=brainCard><h2>Brain - ${x.n}</h2>
 <button class="tab ${brainMode=='ask'?'on':''}" onclick="setMode('ask')">💬 Ask</button><button class="tab ${brainMode=='train'?'on':''}" onclick="setMode('train')">🎓 Train</button><button class="tab ${brainMode=='test'?'on':''}" onclick="setMode('test')">🧪 Test as Customer</button>
 <p class=muted>${brainMode=='ask'?'Ask about the shop. Nothing is saved as a rule.':brainMode=='train'?'Teach the Brain. Rules go to Pending first, notes are saved as info.':'Simulate a customer. AI talks naturally, rules are the limits. No order is saved.'}</p>
+${brainMode=='test'&&x.testItems.length?`<div class=rule><span><b>Test order:</b> ${x.testItems.join(' | ')}</span></div>`:''}
 <div class=chat id=chatBox>${msgs.map(m=>`<div class="msg ${m[0]=='me'?'me':''}">${m[1]}</div>`).join("")}</div>
-${brainMode=='train'?`<select id=trainType style="width:180px"><option value="rule">Rule (instruction)</option><option value="note">Note (info)</option></select>`:''}
+${brainMode=='train'?`<select id=trainType style="width:200px" onchange="trainTypeValue=this.value;keep();openBiz(currentShop,backLabel)">
+<option value="rule" ${trainTypeValue=='rule'?'selected':''}>Rule (instruction)</option>
+<option value="note" ${trainTypeValue=='note'?'selected':''}>Note (info)</option>
+<option value="discount" ${trainTypeValue=='discount'?'selected':''}>Discount rule</option></select>`:''}
+${brainMode=='train'&&trainTypeValue=='discount'?`<div class=card style="margin:10px 0">
+<label>Max discount %?</label><input id=discPct type=number value=15>
+<label>3a shu?</label><select id=discScope><option>Beverages</option><option>All products</option><option>Food</option><option>Cleaning</option></select>
+<label>Exceptions?</label><input id=discExcept placeholder="e.g. Pepsi">
+<label>Minimum order $?</label><input id=discMin type=number placeholder="Optional">
+<button onclick=saveDiscount()>Save Discount Rule</button></div>`:''}
 <input id=brainInput style="width:65%" placeholder="${ph}" onkeydown="if(event.key=='Enter')sendBrain()"><button onclick=sendBrain()>Send</button>
 ${brainMode=='test'?`<button class=gray onclick=clearTest()>Clear Test</button>`:''}
 <h3>Pending Rules</h3>${x.pendingRules.map((r,j)=>itemRow('pending',r,j,badge("Pending"))).join("")||'<p class=muted>No pending rules.</p>'}
 <h3>Active Rules</h3>${x.rules.map((r,j)=>itemRow('rule',r.text,j,badge("Active")+(r.history.length?`<br><small class=muted>Previous: ${r.history[r.history.length-1]}</small><br>`:''))).join("")||'<p class=muted>No active rules yet.</p>'}
 <h3>Notes (Info)</h3>${x.notes.map((r,j)=>itemRow('note',r,j,'📌 ')).join("")||'<p class=muted>No notes yet.</p>'}
 </div>`}
+function saveDiscount(){keep();let x=db.B[currentShop];
+let txt=discPct.value+"% discount on "+discScope.value+(discScope.value!="All products"?" only":"")
++(discExcept.value.trim()?", except "+discExcept.value.trim():"")
++(discMin.value?", minimum order $"+discMin.value:"");
+x.pendingRules.push(txt);
+x.trainChat.push(["me",txt],["brain","Discount rule saved as Pending. Jarreba bel Test, ba3den Approve."]);
+save();openBiz(currentShop,backLabel)}
 function setMode(m){keep();brainMode=m;editItem=delItem=null;openBiz(currentShop,backLabel)}
 function openBiz(i,from){currentShop=i;backLabel=from||'Shops';checkOverdue();let x=db.B[i],pct=Math.min(100,pctUsed(x));
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.getElementById('Businesses').classList.add('on');
@@ -97,7 +114,7 @@ ${x.adminPaused?`<div class=card><h3>Admin Pause</h3><p>AI reply: <b>${x.adminPa
 ${brainHTML(x)}
 <div class=card><h3>Danger Zone</h3>${x.suspended?`<button onclick="toggleSuspend(${i})">Unsuspend Shop</button>`:`<button class=orange onclick="toggleSuspend(${i})">Suspend Shop</button>`}<button class=red onclick="deleteShop(${i})">Delete Shop</button></div>`;
 let cb=document.getElementById('chatBox');if(cb)cb.scrollTop=cb.scrollHeight;
-if(keepScrollY!==null){window.scrollTo(0,keepScrollY);keepScrollY=null}else window.scrollTo(0,0)}
+if(keepScrollY!==null){window.scrollTo(0,keepScrollY);keepScrollY=null;document.getElementById('brainInput')?.focus()}else window.scrollTo(0,0)}
 function markPaid(i){keep();let x=db.B[i];x.s="Paid";let d=x.nextPayment?new Date(x.nextPayment):new Date();d.setMonth(d.getMonth()+1);x.nextPayment=d.toISOString().slice(0,10);render();openBiz(i,backLabel)}
 function openAdminPause(i){currentShop=i;pauseReply.checked=db.B[i].adminPauseReply;pauseMsg.value=db.B[i].adminPauseMsg;pauseModal.classList.add('on')}
 function saveAdminPause(){keep();let x=db.B[currentShop];x.adminPaused=true;x.adminPauseReply=pauseReply.checked;x.adminPauseMsg=pauseMsg.value.trim();pauseModal.classList.remove('on');render();openBiz(currentShop,backLabel)}
@@ -117,24 +134,37 @@ function testReply(x,t){let low=t.toLowerCase();
 let allRules=[...x.rules.map(r=>r.text),...x.pendingRules];
 let discRule=allRules.find(r=>/discount|khasm/i.test(r));
 let maxDisc=discRule?Number((discRule.match(/(\d+)\s*%/)||[])[1]):null;
+let scope=discRule&&/beverage/i.test(discRule)?"beverages":null;
 let asked=Number((low.match(/(\d+)\s*%/)||[])[1]);
+let bevWords=["pepsi","cola","juice","3asir","soda","may","water","fanta","sprite","7up","mirinda"];
+let isBev=bevWords.some(w=>low.includes(w));
+if(/bade|badde|order|otlob|zid/.test(low)&&!/discount|khasm/.test(low)){
+ let clean=t.replace(/bade|badde|zid|order/gi,"").trim();
+ clean.split(/\s+w\s+|,/).map(s=>s.trim()).filter(Boolean).forEach(item=>x.testItems.push(item));
+ let list=x.testItems.join(" | ");
+ if(scope&&!isBev)return "Tamem, sajjalt: "+list+". Bas la waddihlak, l "+maxDisc+"% discount bass 3al beverages, haydol ma 3layhon khasem. Baddak tzid shi beverage la testafid?";
+ if(scope&&isBev)return "Tamem, sajjalt: "+list+". Hayda beverage, fa 3le l "+maxDisc+"% discount. Baddak tzid shi tene?";
+ return "Tamem, sajjalt: "+list+". Mazbout hek, aw baddak tzid shi?"}
 if(/discount|khasm/.test(low)){
- if(maxDisc!==null&&asked&&asked>maxDisc)return "Befham 3lek, bas 50% ktir 3leyna. A2sa shi fina na3melak "+maxDisc+"% discount, w hek bteb2a rbe7an. Btemshe ma3ak w nkamell l order?";
- if(maxDisc!==null&&asked)return "Eh akid, "+asked+"% discount fina na3mela. Shu baddak totlob la n7seb l total ma3 l khasem?";
- if(maxDisc!==null)return "Fi 3anna discount la7ad "+maxDisc+"% hasab l order. 2elle shu baddak w b2ellak addesh byetla3 3lek.";
- return "Ma 3anna discount thabet, bas 2elle shu baddak totlob w men shouf shu fina nse3dak fih."}
-if(/^(hi|hello|ahlan|marhaba|salam)/.test(low))return "Ahlan w sahlan! Ana "+x.n+", kif fina nse3dak lyoum? Baddak totlob shi aw tes2al 3an shi?";
-if(/delivery|tawsil|yousal/.test(low))return "Eh fi delivery. Eb3atle l address taba3ak w shu baddak totlob, w b2ellak addesh byekhod wa2t.";
-if(/price|se3er|addesh/.test(low))return "2elle shu l product li baddak yeh bel zabt, w b2ellak se3ro deghre.";
-if(/order|bade|badde|totlob|otlob/.test(low))return "Tamem! 2elle shu baddak bel zabt, w l kemmiye, w ana bsajjelak l order hon.";
-if(x.notes.length)return "Eh, "+x.notes[0]+" Shu kamen baddak ta3ref aw totlob?";
-return "Fhemtek. 2elle aktar shu baddak bel zabt, w ana hon la se3dak."}
+ if(/kel shi|all|m7addad|limited|3a shu/.test(low))return scope?"La2, mish 3a kel shi. L "+maxDisc+"% bass 3al beverages.":"Eh, l "+maxDisc+"% 3a kel shi.";
+ if(maxDisc!==null&&asked&&asked>maxDisc)return "Befham 3lek, bas "+asked+"% ktir. A2sa shi "+maxDisc+"%"+(scope?", w bass 3al beverages":"")+". Btemshe ma3ak w nkamell l order?";
+ if(maxDisc!==null&&asked)return "Eh akid, "+asked+"% fina na3mela"+(scope?" 3al beverages":"")+". Shu baddak totlob?";
+ if(maxDisc!==null)return "Fi "+maxDisc+"% discount"+(scope?" bass 3al beverages":"")+". Shu baddak totlob?";
+ return "Ma 3anna discount thabet, bas 2elle shu baddak w men shouf."}
+if(/^(hi|hello|ahlan|marhaba|salam)/.test(low))return "Ahlan w sahlan! Ana "+x.n+", kif fina nse3dak lyoum?";
+if(/delivery|tawsil|yousal/.test(low))return "Eh fi delivery. Eb3atle l address w shu baddak totlob.";
+if(/price|se3er|addesh/.test(low))return "2elle shu l product bel zabt, w b2ellak se3ro deghre.";
+if(x.testItems.length)return "Orderak la halla2: "+x.testItems.join(" | ")+". Baddak tzid shi aw nkamell?";
+return "Fhemtek. 2elle shu baddak totlob bel zabt, w ana hon la se3dak."}
 function sendBrain(){keep();let t=brainInput.value.trim();if(!t)return;let x=db.B[currentShop];
 if(brainMode=="ask")x.askChat.push(["me",t],["brain",askReply(x,t)]);
-else if(brainMode=="train"){if(trainType.value=="note"){x.notes.push(t);x.trainChat.push(["me",t],["brain","Note saved as info."])}else{x.pendingRules.push(t);x.trainChat.push(["me",t],["brain","Rule saved as Pending. Jarreba bel Test, ba3den Approve la tsir Active."])}}
+else if(brainMode=="train"){
+ if(trainTypeValue=="discount"){alert("Use Save Discount Rule button.");return}
+ if(trainTypeValue=="note"){x.notes.push(t);x.trainChat.push(["me",t],["brain","Note saved as info."])}
+ else{x.pendingRules.push(t);x.trainChat.push(["me",t],["brain","Rule saved as Pending. Jarreba bel Test, ba3den Approve la tsir Active."])}}
 else x.testChat.push(["me",t],["brain",testReply(x,t)]);
 save();openBiz(currentShop,backLabel)}
-function clearTest(){keep();db.B[currentShop].testChat=[["brain","Ahlan! Ana "+db.B[currentShop].n+", kif fina nse3dak lyoum?"]];save();openBiz(currentShop,backLabel)}
+function clearTest(){keep();let x=db.B[currentShop];x.testChat=[["brain","Ahlan! Ana "+x.n+", kif fina nse3dak lyoum?"]];x.testItems=[];save();openBiz(currentShop,backLabel)}
 function approveRule(j){keep();let x=db.B[currentShop];x.rules.push({text:x.pendingRules[j],history:[]});x.pendingRules.splice(j,1);save();openBiz(currentShop,backLabel)}
 function startEdit(type,j){keep();editItem={type,j};delItem=null;openBiz(currentShop,backLabel);document.getElementById('editInput')?.focus()}
 function cancelEdit(){keep();editItem=null;openBiz(currentShop,backLabel)}
